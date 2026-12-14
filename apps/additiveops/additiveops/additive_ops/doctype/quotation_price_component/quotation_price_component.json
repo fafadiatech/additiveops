@@ -1,0 +1,37 @@
+{
+ "doctype": "DocType",
+ "name": "Quotation Price Component",
+ "module": "Additive Ops",
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 0,
+ "fields": [
+  {
+   "fieldname": "component_name",
+   "fieldtype": "Select",
+   "label": "Component Name",
+   "options": "Material\nElectricity or Machine Time\nPrint-Prep Labor\nPost-Processing Labor\nMarkup\nFinishing\nOther",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "reqd": 1,
+   "in_list_view": 1
+  }
+ ],
+ "permissions": [],
+ "creation": "2026-12-14 00:00:00.000000",
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "links": [],
+ "states": [],
+ "actions": []
+}

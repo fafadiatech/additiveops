@@ -1,0 +1,109 @@
+{
+ "doctype": "DocType",
+ "name": "Channel Order",
+ "module": "Additive Ops",
+ "custom": 0,
+ "istable": 0,
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1,
+ "fields": [
+  {
+   "fieldname": "sales_channel",
+   "fieldtype": "Link",
+   "label": "Sales Channel",
+   "options": "Sales Channel",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "channel_order_reference",
+   "fieldtype": "Data",
+   "label": "Channel Order Reference",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "order_date",
+   "fieldtype": "Date",
+   "label": "Order Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "shipping_address",
+   "fieldtype": "Small Text",
+   "label": "Shipping Address"
+  },
+  {
+   "fieldname": "import_status",
+   "fieldtype": "Select",
+   "label": "Import Status",
+   "options": "Imported\nFailed\nDuplicate",
+   "default": "Imported",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "production_job",
+   "fieldtype": "Link",
+   "label": "Production Job",
+   "options": "Production Job",
+   "read_only": 1
+  },
+  {
+   "fieldname": "raw_payload",
+   "fieldtype": "Code",
+   "label": "Raw Payload",
+   "options": "JSON",
+   "description": "Imported line items and ship-to detail as received from the channel, retained for audit even if Sales Order creation fails."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1
+  },
+  {
+   "role": "Print Farm Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "ERP Administrator",
+   "read": 1
+  }
+ ],
+ "creation": "2026-12-14 00:00:00.000000",
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "links": [],
+ "states": [],
+ "actions": [],
+ "autoname": "format:AO-CHO-.YYYY.-.#####"
+}

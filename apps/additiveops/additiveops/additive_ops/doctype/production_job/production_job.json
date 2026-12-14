@@ -1,0 +1,177 @@
+{
+ "doctype": "DocType",
+ "name": "Production Job",
+ "module": "Additive Ops",
+ "custom": 0,
+ "istable": 0,
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1,
+ "fields": [
+  {
+   "fieldname": "source_type",
+   "fieldtype": "Select",
+   "label": "Source Type",
+   "options": "Channel Order\nQuotation",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source_channel_order",
+   "fieldtype": "Link",
+   "label": "Source Channel Order",
+   "options": "Channel Order",
+   "depends_on": "eval:doc.source_type=='Channel Order'"
+  },
+  {
+   "fieldname": "source_quotation",
+   "fieldtype": "Link",
+   "label": "Source Quotation",
+   "options": "Quotation",
+   "depends_on": "eval:doc.source_type=='Quotation'"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "required_material",
+   "fieldtype": "Link",
+   "label": "Required Material",
+   "options": "Item"
+  },
+  {
+   "fieldname": "cb_status",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Intake\nQueued\nPrinting\nPaused\nError\nPost-Processing\nReady to Ship\nShipped\nCancelled",
+   "default": "Intake",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status_reason",
+   "fieldtype": "Small Text",
+   "label": "Status Reason",
+   "description": "Reason for the current status, especially on manual overrides (FR-025/BR-003). Field-change history is auditable via the document's Version timeline."
+  },
+  {
+   "fieldname": "operational_status",
+   "fieldtype": "Select",
+   "label": "Operational Status",
+   "options": "Normal\nAwaiting Materials\nOn Hold\nReprint Needed",
+   "default": "Normal",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "operational_status_reason",
+   "fieldtype": "Small Text",
+   "label": "Operational Status Reason",
+   "description": "Mandatory reason for operator shop-floor status updates (FR-030/BR-013); auditable via the document's Version timeline."
+  },
+  {
+   "fieldname": "current_workstation",
+   "fieldtype": "Link",
+   "label": "Current Workstation",
+   "options": "Workstation",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "print_progress_percent",
+   "fieldtype": "Float",
+   "label": "Print Progress (%)"
+  },
+  {
+   "fieldname": "sb_erp_links",
+   "fieldtype": "Section Break",
+   "label": "ERP Links"
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order"
+  },
+  {
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "label": "Work Order",
+   "options": "Work Order"
+  },
+  {
+   "fieldname": "delivery_note",
+   "fieldtype": "Link",
+   "label": "Delivery Note",
+   "options": "Delivery Note"
+  },
+  {
+   "fieldname": "sb_history",
+   "fieldtype": "Section Break",
+   "label": "History & Logs"
+  },
+  {
+   "fieldname": "printer_assignments",
+   "fieldtype": "Table",
+   "label": "Printer Assignments",
+   "options": "Job Printer Assignment"
+  },
+  {
+   "fieldname": "channel_sync_log",
+   "fieldtype": "Table",
+   "label": "Channel Sync Log",
+   "options": "Channel Sync Log"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1
+  },
+  {
+   "role": "Print Farm Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Operator",
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Post-Processing Staff",
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Quoting Coordinator",
+   "read": 1
+  }
+ ],
+ "creation": "2026-12-14 00:00:00.000000",
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "links": [],
+ "states": [],
+ "actions": [],
+ "autoname": "format:AO-JOB-.YYYY.-.#####"
+}

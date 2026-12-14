@@ -1,0 +1,59 @@
+{
+ "doctype": "DocType",
+ "name": "Quotation Parameter Value",
+ "module": "Additive Ops",
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 0,
+ "fields": [
+  {
+   "fieldname": "parameter",
+   "fieldtype": "Link",
+   "label": "Parameter",
+   "options": "Quotation Parameter"
+  },
+  {
+   "fieldname": "parameter_name",
+   "fieldtype": "Data",
+   "label": "Parameter Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "input_type",
+   "fieldtype": "Select",
+   "label": "Input Type",
+   "options": "Data\nInt\nFloat\nCurrency\nSelect\nCheck",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Data",
+   "label": "Unit"
+  },
+  {
+   "fieldname": "value",
+   "fieldtype": "Data",
+   "label": "Value",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "affects_price",
+   "fieldtype": "Check",
+   "label": "Affects Price",
+   "default": 1
+  }
+ ],
+ "permissions": [],
+ "creation": "2026-12-14 00:00:00.000000",
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "links": [],
+ "states": [],
+ "actions": []
+}

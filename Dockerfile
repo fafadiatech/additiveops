@@ -18,3 +18,16 @@ USER frappe
 
 # Install the app as an editable package so Frappe can discover it
 RUN /home/frappe/frappe-bench/env/bin/pip install --no-cache-dir -e /home/frappe/frappe-bench/apps/additiveops
+
+# Make additiveops' public assets (incl. app_logo_url) reachable at
+# /assets/additiveops/... in every container started from this image. The
+# base image already has a fully-built frappe-bench/assets tree (frappe and
+# erpnext CSS/JS bundles) baked in; `sites/assets` is a symlink to it,
+# recreated by entrypoint.sh on every container start. additiveops ships no
+# CSS/JS of its own yet, only static files, so we skip `bench build`
+# entirely (a full rebuild needs a real site config and breaks the Studio
+# sub-build) and just add the one symlink bench build would otherwise create
+# for a plain asset-only app — identical to the frappe/erpnext symlinks
+# already there.
+RUN ln -s /home/frappe/frappe-bench/apps/additiveops/additiveops/public \
+	/home/frappe/frappe-bench/assets/additiveops

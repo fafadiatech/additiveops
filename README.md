@@ -39,19 +39,19 @@ The printer fleet is live capacity. ERPNext is the system of record for everythi
 ## What AdditiveOps Does
 
 ### Live Printer Fleet
-Register each printer with its location, supported materials, and build volume. Connect **OctoPrint-compatible** printers for live status and print-progress monitoring. A fleet dashboard shows every printer as idle, printing, paused, error, maintenance, or offline, with utilization and a count of jobs waiting to be assigned. A printer flagged for maintenance can't be handed new work until it's cleared.
+Register each printer — as an ERPNext **Workstation** — with its location, supported materials, and build volume. Connect **OctoPrint-compatible** printers for live status and print-progress monitoring. A fleet dashboard shows every printer as idle, printing, paused, error, maintenance, or offline, with utilization and a count of jobs waiting to be assigned. A printer flagged for maintenance can't be handed new work until it's cleared.
 
 ### Multi-Channel Order Intake
 Connect **Etsy, Shopify, and WordPress WooCommerce**. Paid orders import automatically into linked production jobs — the same channel order is never imported twice. Once ERPNext confirms a shipment, fulfillment status syncs back to the channel it came from.
 
 ### Configurable Custom Quotations
-Build quotes from an admin-defined parameter catalog: material type and weight or cost, estimated print time, electricity or machine-hour rate, print-preparation labor, post-processing labor, markup, and finishing. The price build-up is always visible, and every saved quotation keeps a snapshot of the exact parameters and values used — so changing the catalog later never rewrites history. Accepted quotes convert straight into a sales order and production job, with ERPNext applying taxes on conversion.
+Build quotes on ERPNext's own **Quotation**, extended with an admin-defined parameter catalog: material type and weight or cost, estimated print time, electricity or machine-hour rate, print-preparation labor, post-processing labor, markup, and finishing. The price build-up is always visible, and every saved quotation keeps a snapshot of the exact parameters and values used — so changing the catalog later never rewrites history. Accepted quotes convert straight into a sales order and production job the usual ERPNext way, with taxes applied on conversion.
 
 ### Capability-Aware Job Assignment
 A job can only be assigned to a printer that actually supports its material and fits its build volume. If a printer goes into error or offline mid-print, the exception is visible everywhere and the job can be reassigned, with the prior assignment kept in history.
 
 ### Post-Processing Time Tracking
-Define reusable step templates (support removal, sanding, painting, assembly, packaging) with planned time. Technicians log actual time per step on each job, so planned-vs-actual is always visible for costing and capacity planning. A job can't reach **Ready to Ship** until every required step is complete or formally waived with a recorded reason.
+Finishing steps (support removal, sanding, painting, assembly, packaging) run through ERPNext's own **Work Order / Job Card** routing, so planned-vs-actual time is tracked the same way the rest of your shop floor already works. A job can't reach **Ready to Ship** until every required step is complete or formally waived with a recorded reason.
 
 ### Shop-Floor Status Updates
 Operators can update a job's operational status (awaiting materials, on hold, reprint needed) with a mandatory reason, without bypassing the post-processing or shipment gates underneath it.
@@ -102,6 +102,16 @@ Then open `http://additiveops.localhost:8080` and log in as `Administrator`.
 ## Built On
 
 AdditiveOps is a custom application for [ERPNext](https://erpnext.com/) and the [Frappe Framework](https://frappeframework.com/) (v16). ERPNext provides the battle-tested financials, stock, manufacturing, and selling foundation — AdditiveOps adds the print-farm layer on top without touching the core.
+
+That extends to the data model itself: wherever ERPNext already has the concept, AdditiveOps reuses it rather than building a parallel version —
+
+| Print-farm concept | Lives on |
+|---|---|
+| A printer | ERPNext **Workstation** (+ connectivity and build-volume fields) |
+| A finishing step, planned vs. actual time | ERPNext **Work Order / Job Card** (+ a waiver field) |
+| A custom quote and its price build-up | ERPNext **Quotation** (+ parameter and price-component tables) |
+
+Only what's genuinely new to a print farm gets its own doctype: **Production Job** (the thread from demand to shipment), **Channel Order** (import ledger for Etsy/Shopify/WooCommerce), **Sales Channel**, and the **Quotation Parameter** catalog.
 
 Full product requirements: [additive-ops.md](additive-ops.md).
 

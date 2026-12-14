@@ -1,0 +1,53 @@
+{
+ "doctype": "DocType",
+ "name": "Channel Sync Log",
+ "module": "Additive Ops",
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 0,
+ "fields": [
+  {
+   "fieldname": "sales_channel",
+   "fieldtype": "Link",
+   "label": "Sales Channel",
+   "options": "Sales Channel",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "shipment_reference",
+   "fieldtype": "Data",
+   "label": "Shipment Reference",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sync_time",
+   "fieldtype": "Datetime",
+   "label": "Sync Time",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sync_status",
+   "fieldtype": "Select",
+   "label": "Sync Status",
+   "options": "Success\nFailed",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "failure_reason",
+   "fieldtype": "Small Text",
+   "label": "Failure Reason"
+  }
+ ],
+ "permissions": [],
+ "creation": "2026-12-14 00:00:00.000000",
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "links": [],
+ "states": [],
+ "actions": []
+}
