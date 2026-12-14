@@ -1,5 +1,9 @@
 # AdditiveOps
 
+<p align="center">
+  <img src="logo.png" alt="AdditiveOps" width="200" />
+</p>
+
 **The 3D print farm operations layer for businesses already running ERPNext.**
 
 AdditiveOps unifies live printer fleet management, multi-channel order intake, custom quotations, production scheduling, and post-processing tracking — so a print farm runs from one auditable pipeline instead of a pile of marketplace tabs, slicer apps, and spreadsheets.
