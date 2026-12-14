@@ -1,0 +1,14 @@
+include MANIFEST.in
+include license.txt
+recursive-include additiveops *.css
+recursive-include additiveops *.csv
+recursive-include additiveops *.html
+recursive-include additiveops *.ico
+recursive-include additiveops *.js
+recursive-include additiveops *.json
+recursive-include additiveops *.md
+recursive-include additiveops *.png
+recursive-include additiveops *.py
+recursive-include additiveops *.svg
+recursive-include additiveops *.txt
+recursive-exclude additiveops *.pyc
