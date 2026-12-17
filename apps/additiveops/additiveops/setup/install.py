@@ -1,6 +1,8 @@
 import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
+from additiveops.setup import seed
+
 ROLES = [
 	"Print Farm Manager",
 	"Operator",
@@ -171,12 +173,18 @@ WORKSTATION_STATUS_EXTRA_OPTION = "Paused"
 
 
 def after_install():
+	_sync_setup()
+	seed.run()
+
+
+def after_migrate():
+	_sync_setup()
+
+
+def _sync_setup():
 	create_roles()
 	create_custom_fields(CUSTOM_FIELDS, ignore_validate=True)
 	extend_workstation_status_options()
-
-
-after_migrate = after_install
 
 
 def create_roles():
